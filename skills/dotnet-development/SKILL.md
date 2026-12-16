@@ -37,6 +37,7 @@ description: Use for C#/.NET development tasks, including architecture, implemen
 - **对象映射**：一律 **Mapster**。实体 / 领域模型与 DTO、API 契约之间禁止手写逐属性搬运。先检查 Mapster 默认约定，只配置默认行为无法满足的映射，详见 `references/object-mapping.md`。
 - **时间与测试**：注入 `TimeProvider`，用 `Microsoft.Extensions.TimeProvider.Testing` 的 `FakeTimeProvider` 控制测试时间。现代 .NET 自带 `TimeProvider`，较早目标框架先确认 `Microsoft.Bcl.TimeProvider` 兼容性。
 - **服务生命周期**：按共享范围、状态隔离、并发和释放边界选择。采用 Singleton 时说明长期共享或复用的收益，并验证依赖链，见 `references/framework-practices.md` 的 DI 生命周期。
+- **多目标源码（个人偏好）**：按项目正常完整构建的有效配置（含导入）判断。实际面向多个不同 TFM，或用户明确要求同时支持多个 TFM 时，从设计起读取 `references/framework-practices.md` 第 11 节。`-f` 选单个目标或内部构建设置 `TargetFramework` 不改变判断。项目自身同时配置单数和复数属性时先按该节排查冲突。普通单目标保持原状。多目标按 TFM 分目录实现差异，保持各目录在 Visual Studio 中可见，不用 C# 条件编译切换实现。
 
 ## When to Use
 
@@ -82,6 +83,7 @@ description: Use for C#/.NET development tasks, including architecture, implemen
 
 | 场景 | 读取 |
 |------|------|
+| 命中上方「多目标源码」条件的设计、开发、维护、重构或审查 | `references/framework-practices.md` 第 11 节 |
 | 抽象、继承、SOLID、模式取舍、依赖边界或业务编排 | `references/design-principles.md` |
 | DI 生命周期、资源与订阅、任务停止、异步与并发、持续数据、数据访问与一致性、文件持久化、外部输入与安全边界、Options、日志、HTTP、异常 | `references/framework-practices.md` |
 | 实体与 DTO / API 契约转换、写回、`ProjectToType` 投影 | `references/object-mapping.md` |

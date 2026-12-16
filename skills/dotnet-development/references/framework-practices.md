@@ -1,6 +1,6 @@
 # .NET 框架级实践（framework-practices）
 
-<!-- 职责：.NET 通用资源、运行期、数据与安全规则；不写：具体框架应用组装、UI 行为归属或对象映射配置。 -->
+<!-- 职责：.NET 通用资源、运行期、数据与安全规则及多目标源码组织；不写：具体框架应用组装、UI 行为归属或对象映射配置。 -->
 
 > 原则与取舍见 `design-principles.md`；组装点与项目结构见 `app-composition.md`。
 > 内容以 Microsoft 官方文档为准，凭记忆臆造 API 前先查证。
@@ -249,6 +249,66 @@ public sealed class OrderService
 ## 10. 现代 .NET 优先（按需）
 
 `record` / `record struct`、`required`、nullable reference types、集合表达式、primary constructor、`System.Text.Json` 源生成、`TimeProvider`。以清晰度和实际需求为准，不为新而新。
+
+## 11. 多目标框架源码分离（个人工程偏好）
+
+按任务涉及的**每个项目**分别判断。保留实际配置和平台条件，去掉单次选目标的参数，用 `dotnet msbuild MyLibrary.csproj -getProperty:TargetFramework,TargetFrameworks,IsCrossTargetingBuild` 核对正常完整构建入口。结合 `Directory.Build.props`、其他导入和条件追踪值的来源。以下目录布局属于个人偏好。
+
+- **先排除配置冲突**。若项目及其导入在同一配置下同时设定非空 `TargetFramework` 和 `TargetFrameworks`，先按目标需求修正为单目标用前者、多目标用后者，再重新求值。不要依赖属性优先级。内部构建或 `-f` 传入的 `TargetFramework` 与项目的 `TargetFrameworks` 共存是正常情况，不能据此判冲突或降为单目标。
+- **按有效目标计数**。将 `TargetFrameworks` 按分号拆分、去空白和空项、去重。只有一个有效目标时，即使经过外层调度，也按单目标处理。目标缺失或无效时先核实配置。
+
+- **普通单目标**（如 `TargetFramework` 为 `net10.0`）跳过后续规范。保留目标框架和源码布局，不为此添加筛选配置或创建 `Shared`、`Frameworks` 或 TFM 目录。同一解决方案中的其他多目标项目、`#if DEBUG` 等符号都不触发本节。
+- **已有多个目标**时，开发、维护、重构或审查该项目都应用本节。单次只构建其中一个 TFM 也不改变项目的多目标属性。
+- **明确要求同时支持多个 TFM** 时，即使原项目只有一个目标，也从设计阶段就用 `TargetFrameworks` 声明所需目标，划分共享代码与框架差异，不先写条件编译分支再拆分。
+
+### 共享代码与独立实现
+
+所有目标相同的逻辑只写一次，放在 `Shared/` 或已有公共源码位置。API 可用性、平台能力、框架提供的实现、生命周期、资源管理或最佳实现方式有明显差异时，将差异放入 `Frameworks/{TFM}/`。例如：
+
+```text
+MyLibrary/
+├── MyLibrary.csproj
+├── Shared/CommonService.cs
+└── Frameworks/
+    ├── net8.0/PlatformService.cs
+    └── net10.0/PlatformService.cs
+```
+
+两个 `PlatformService.cs` 分别实现同一契约。不要用 C# `#if NET8_0`、`#elif NET10_0` 等指令切换 TFM 实现。与此无关的 `DEBUG`、`TRACE` 等正常配置照常使用。不要为了目录对称复制公共代码，或机械增加接口、工厂和抽象层。
+
+尽量保持命名空间、公开类型名、方法签名、业务语义、异常及资源管理契约一致。目标确实缺少能力时，明确评估并说明公开 API 的兼容性及调用方影响，禁止用空实现、无意义的默认值或吞掉异常掩盖差异。
+
+### 由 MSBuild 选择源码
+
+在启用 SDK 默认 C# 编译项的项目中，可在 `Project` 内使用以下配置。已有目标声明时复用原声明，转换单目标时替换原 `TargetFramework`。
+
+```xml
+<PropertyGroup>
+  <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Remove="Frameworks/**/*.cs" />
+  <Compile Include="Frameworks/$(TargetFramework)/**/*.cs" Condition="'$(TargetFramework)' != ''" />
+
+  <None Remove="Frameworks/**/*.cs" />
+  <None Include="Frameworks/**/*.cs" Exclude="@(Compile)" />
+</ItemGroup>
+```
+
+SDK 已默认包含项目源码。先移除所有框架实现，再由每次内部构建的 `TargetFramework` 选回对应目录，条件避免外层构建在属性为空时匹配整个目录。`Shared` 和其他公共源码继续使用默认包含机制，不要重复 `Include`。这是 MSBuild 文件选择，无需逐个 TFM 重复写条件，也不涉及 C# 条件编译。
+
+在选定编译项之后，先清除框架源码已有的 `None` 项，再排除 `@(Compile)` 加回其余源码。内部构建中当前实现只属 `Compile`，其他实现只属 `None`。外层负责调度，所有框架源码只属 `None`，公共源码沿用 SDK 默认求值，外层的 `Compile` 可以为空。
+
+保持全部框架源码及目录在 Visual Studio 正常项目视图中可见、可打开和编辑。`None` 保留项目成员身份，不参与当前编译，也不保证当前 IntelliSense 上下文覆盖该文件。不要为显示源码启用输出或发布复制。
+
+已有自定义 `Compile` / `None` 项、关闭默认包含或使用特殊 SDK 时，先检查导入顺序、包含与排除规则、可见性和复制元数据，再适配项目并核实最终项目项，避免直接覆盖配置。
+
+### 验证每个目标
+
+1. 先运行 `dotnet build MyLibrary.csproj`，确认所有声明目标均产出程序集。逐个运行 `dotnet build MyLibrary.csproj -f net8.0`（替换为各实际 TFM），确认可独立构建且无同名类型重复定义。
+2. 运行 `dotnet msbuild MyLibrary.csproj -getItem:Compile,None` 检查外层，再逐个追加 `-p:TargetFramework=net8.0`（替换为实际 TFM）检查内部。按上述归属逐文件核对，确保无遗漏、重复或交集，各内部构建均编译公共源码。检查构建和发布目录无意外复制的源码。若目标执行期间会修改编译项，核对详细构建日志中 `Csc` 的 `Sources`，必要时用 `-pp` 追踪导入和规则来源。
+3. 对照各产物的公开 API，按同一契约验证正常与失败路径、资源释放及已声明的能力差异，检查是否有掩盖差异的实现。仅检查项目配置不能证明构建或行为通过。缺少 SDK、工作负载或依赖时，逐目标记录阻碍、已验证范围及未验证项。
+4. 在 Visual Studio 解决方案资源管理器关闭「显示所有文件」，切换活动 TFM 前后检查全部框架目录和源码，打开并编辑其他目标的实现。分别构建各目标，确认只有对应目标检查其专属 API 和编译错误。无法实测界面时明确记录未验证，项目项求值不能替代界面检查。
 
 ## 参考
 
