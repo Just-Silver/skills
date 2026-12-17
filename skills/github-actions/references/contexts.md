@@ -8,7 +8,7 @@
 |--------|------|------|
 | `github` | object | 当前 workflow run 与触发事件信息 |
 | `env` | object | workflow / job / step 级环境变量 |
-| `vars` | object | 仓库 / 组织 / 环境级变量（Settings → Variables 配置） |
+| `vars` | object | 仓库、组织或环境级配置变量。排查缺值时核对作用域、仓库访问范围及 job 关联的环境。向用户说明仓库变量入口时可指向 Settings → Secrets and variables → Actions → Variables |
 | `job` | object | 当前 job 信息（仅步骤执行内可用） |
 | `jobs` | object | 可复用工作流中调用方 job 输出 |
 | `steps` | object | 当前 job 已运行步骤的信息与输出 |

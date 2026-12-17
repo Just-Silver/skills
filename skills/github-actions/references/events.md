@@ -25,7 +25,7 @@
 1. **代码提交后自动检查/构建/测试** → `push`（配 `branches`/`paths` 过滤）或 `pull_request`
 2. **PR 上运行检查** → `pull_request`（在 fork PR 中 secrets 不传，仅 `GITHUB_TOKEN` 只读）
 3. **打 tag 自动发版** → `push` + `tags: ['v*']`（比 `release` 事件更简单，天然触发）
-4. **手动点按钮跑** → `workflow_dispatch` + `inputs`
+4. **手动或按需触发** → `workflow_dispatch`，可定义 `inputs`。用户可使用 Run workflow 按钮。Agent 获授权后通过 CLI 或 API 指定工作流、目标 `ref` 和所需输入
 5. **定时任务** → `schedule` + cron
 6. **供其他 workflow 复用** → `workflow_call`
 7. **等别的 workflow 完成后做后续** → `workflow_run`

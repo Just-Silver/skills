@@ -16,7 +16,7 @@
 |----|--------|-------|
 | 工作流目录 | `.github/workflows/` | `.gitea/workflows/`（官方推荐；`.github/workflows/` 也识别，仅作迁移回退，两处勿放同一工作流） |
 | 文件后缀 | `.yml` / `.yaml` | 同 |
-| 是否默认启用 | 开箱即用 | 实例级默认启用 + **仓库级需手动开启**（Settings → Enable Repository Actions） |
+| Actions 启用状态 | 核对仓库及上级策略 | 实例级默认启用，仓库也需启用。按权限核对实例配置和仓库 API 提供的启用状态。向管理员说明仓库开关位置时可指向 Settings → Enable Repository Actions |
 | 执行者 | GitHub-hosted / 自托管 runner | 需自建 **Gitea Runner 6.0.0**（act 的硬 fork，官方建议与 Gitea 实例分机部署；Runner 6.0.0 要求 Gitea ≥ 1.26.2） |
 | `runs-on` | hosted 镜像或自托管 labels | 标签映射 job 容器镜像（默认官方 `docker.gitea.com/runner-images:*` 系列，见「job 容器镜像与内置 action」；注册时可自定义 `label:docker://image` 或 `label:host`） |
 | 内置 token | `GITHUB_TOKEN`（自动创建，经 `${{ secrets.GITHUB_TOKEN }}` / `${{ github.token }}` 引用，**不会**自动成为步骤里的 `GITHUB_TOKEN` 环境变量） | `GITEA_TOKEN`（**不裸注入**：仅 `${{ secrets.GITEA_TOKEN }}` 可用，步骤内需显式 env 注入，见下文） |
@@ -85,7 +85,7 @@
       GITEA_SERVER_URL: ${{ github.server_url }}
       GITEA_REPOSITORY: ${{ github.repository }}
   ```
-- **`GITEA_TOKEN` 是内置 token、开箱即用**（官方 token-permissions 文档确认：每个 job 自动获得，`${{ secrets.GITEA_TOKEN }}` 直接可用）——**无需**在仓库 UI 手动配置同名 secret（若手动配了同名 secret 会**覆盖**内置 token）。它的权限由 `permissions`（workflow/job 级）+ 仓库/组织 `Settings → Actions → General` 的默认/最大权限设置共同决定
+- **`GITEA_TOKEN`** 由平台为每个 job 自动提供，通过 `${{ secrets.GITEA_TOKEN }}` 引用。同名 secret 会覆盖内置 token。排查权限时，结合工作流和 job 的 `permissions`、仓库及组织的默认权限与权限上限，核对失败步骤的操作和响应。不要输出令牌值。向管理员说明权限设置时可指向 Settings → Actions → General。
 - **CI 内回推产物**（自动更新类 workflow，零硬编码通用模板）：`git add` 限定产物目录（如 `docs/`）→ `git diff --cached --quiet` 判空则跳过提交（幂等）→ commit → 用 `server_url`+`repository` 动态推。schedule / workflow_dispatch 触发时 checkout 处于 detached HEAD，必须 `git push ... HEAD:main` 显式指定分支：
   ```yaml
   - uses: actions/checkout@v7

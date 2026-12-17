@@ -30,9 +30,11 @@ Gitea 基线：Server **28.4.0** + Runner **6.0.0**。其他版本查对应官�
 
 ## 校验
 
-```bash
-scripts/actionlint.exe .github/workflows/ci.yml
-scripts/actionlint.exe .gitea/workflows/ci.yml   # Gitea 须显式路径
+在目标仓库根目录运行，工作流路径换成实际文件。`$skillDir` 取本技能 `SKILL.md` 所在目录的绝对路径。以下示例使用技能随附的 Windows x64 校验器，其他平台使用兼容的 `actionlint`。
+
+```powershell
+& "$skillDir/scripts/actionlint.exe" .github/workflows/ci.yml
+& "$skillDir/scripts/actionlint.exe" .gitea/workflows/ci.yml   # Gitea 须显式路径
 ```
 
 - pwsh 不展开 `*.yml`，逐个列出文件。
@@ -40,6 +42,8 @@ scripts/actionlint.exe .gitea/workflows/ci.yml   # Gitea 须显式路径
 - actionlint 1.7.12 不认识 `concurrency.queue`，报 `unexpected key "queue"`；用 `-ignore 'unexpected key "queue"'`，不要删 `queue: max`。
 - 版本源 `scripts/actionlint.version`；升级用 `scripts/update-actionlint.ps1`。
 - actionlint 通过只证明 GitHub 语法可解析，不证明 Gitea 能解析或运行。
+
+排查远端运行时，通过平台工具、CLI 或 API 核对配置、对应提交的运行记录和日志。区分请求已受理、运行已创建和执行成功。权限不足时说明缺失的证据，不据此推断功能已关闭，也不为验证擅自改设置或触发发布。参考中的界面路径供向用户说明操作时使用，审批仍由指定人员完成。
 
 ## 常见错误
 
