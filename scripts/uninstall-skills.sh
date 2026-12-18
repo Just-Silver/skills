@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 一键卸载本仓库 skills（删除全局 just-silver-skills/ 目录，含异常中断残留的 .new-*/.old-* 临时目录）
 # 用法（任意带 bash 的命令窗粘贴一条即可，无需先克隆仓库；Windows 请在 Git Bash 中执行）：
-#   curl -fsSL https://raw.githubusercontent.com/Just-Silver/just-silver-skills/main/scripts/uninstall-skills.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uninstall-skills.sh | bash
 # 经管道执行时无法传参，可用环境变量覆盖（JSS_SKILLS_DEST，与安装脚本保持一致）
 set -euo pipefail
 # 与 install-skills.sh 相同的路径修正：PowerShell 里 `curl | bash` 时 C:\Windows\system32 排在

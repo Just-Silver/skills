@@ -2,7 +2,7 @@
 # 一键安装/更新本仓库 skills（远程拉取，幂等，原子替换，不动他人技能）
 # 输出每个技能的真实状态：新增 / 更新 / 移除 / 未变；完全无变化时不做替换，直接报告"已是最新"
 # 用法（任意带 bash 的命令窗粘贴一条即可，无需先克隆仓库；Windows 请在 Git Bash 中执行）：
-#   curl -fsSL https://raw.githubusercontent.com/Just-Silver/just-silver-skills/main/scripts/install-skills.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/install-skills.sh | bash
 # 经管道执行时无法传参，可用环境变量覆盖（JSS_SKILLS_DEST / JSS_ARCHIVE_URL）
 set -euo pipefail
 # 关键路径修正：PowerShell 里直接 `curl | bash` 时 bash 继承的是 Windows PATH（非登录 shell 不加载
@@ -18,7 +18,7 @@ case "$(uname -s)" in
     ;;
 esac
 DEST="${JSS_SKILLS_DEST:-$HOME/.config/opencode/skills/just-silver-skills}"
-ARCHIVE_URL="${JSS_ARCHIVE_URL:-https://github.com/Just-Silver/just-silver-skills/archive/refs/heads/main.tar.gz}"
+ARCHIVE_URL="${JSS_ARCHIVE_URL:-https://github.com/Just-Silver/skills/archive/refs/heads/main.tar.gz}"
 
 # 统一装到全局技能目录下的 just-silver-skills/ 子目录（OpenCode 支持 SKILL.md 任意深度发现，ID 取叶目录名，不变）
 # MSYS/Git Bash 下把 $DEST 规范为 Unix 路径（/c/...）：rm/cp/mv 能自动翻译盘符路径，但 glob 拼接（残留
@@ -33,7 +33,7 @@ BACKUP="$DEST.old-$$"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP" "$STAGING"' EXIT
 
-# 拉取并解压：archive 顶层为 just-silver-skills-main/，取其下 skills/
+# 拉取并解压：archive 顶层为 skills-main/，取其下 skills/
 curl -fsSL "$ARCHIVE_URL" | tar -xz -C "$TMP" --strip-components=1
 SKILLS_SRC="$TMP/skills"
 [ -d "$SKILLS_SRC" ] || { echo "压缩包缺少 skills 目录 ($ARCHIVE_URL)" >&2; exit 1; }

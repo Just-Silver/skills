@@ -107,7 +107,7 @@ if (Get-Command gh -ErrorAction SilentlyContinue) {
   try { $release = gh api repos/rhysd/actionlint/releases/latest 2>$null | ConvertFrom-Json } catch { $release = $null }
 }
 if (-not $release) {
-  try { $release = Invoke-RestMethod -Uri $ApiUrl -Headers @{ 'User-Agent' = 'just-silver-skills' } } catch { $release = $null }
+  try { $release = Invoke-RestMethod -Uri $ApiUrl -Headers @{ 'User-Agent' = 'skills' } } catch { $release = $null }
 }
 if (-not $release) {
   Write-Error '查询上游最新版失败（gh 与匿名 API 均不可用，可能限流、网络不通或仓库被删/改名）；拉取失败必须抛错'
@@ -136,7 +136,7 @@ $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("actionlint-update-" + [g
 New-Item -ItemType Directory -Path $tmpDir | Out-Null
 try {
   $archive = Join-Path $tmpDir $asset.name
-  Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $archive -Headers @{ 'User-Agent' = 'just-silver-skills' }
+  Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $archive -Headers @{ 'User-Agent' = 'skills' }
 
   # 解压（Windows 为 .zip，其余平台为 .tar.gz）
   if ($asset.name -like '*.zip') {

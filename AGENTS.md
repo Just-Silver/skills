@@ -40,12 +40,12 @@
 ### 安装/卸载脚本与 CI 的关系
 
 - **无耦合：改脚本不需要动 workflow**。2 个 workflow 都不引用 `scripts/*.sh`、也不做技能安装；`update-readme.yml` 的 `paths: ['skills/**']` 过滤使"只改 `scripts/` / `README.md` / `AGENTS.md`"的提交不触发任何 CI 运行——设计如此，别当漏配或回归。
-- **发布的脚本靠 push main 生效**：README 的 `curl` 从 `raw.githubusercontent.com/Just-Silver/just-silver-skills/main/scripts/*.sh` 取。这类提交不产生 CI 运行记录，**别用"CI 没跑过"判断脚本没生效**（对拉远端与本地字节是否一致即可验证）。
+- **发布的脚本靠 push main 生效**：README 的 `curl` 从 `raw.githubusercontent.com/Just-Silver/skills/main/scripts/*.sh` 取。这类提交不产生 CI 运行记录，**别用"CI 没跑过"判断脚本没生效**（对拉远端与本地字节是否一致即可验证）。
 - **脚本没有 CI 兜底**：仓库里唯一无人守门的产物就是这两个 sh（技能有 README 生成器、workflow 有 actionlint）。改完只能人工冒烟，用下面这套隔离冒烟（只动 `%TEMP%`，绝不碰真实 `~/.config/opencode/skills/just-silver-skills`）：
   ```pwsh
   $env:JSS_SKILLS_DEST = "$env:TEMP\jss-smoke\skills\just-silver-skills"
-  curl -fsSL https://raw.githubusercontent.com/Just-Silver/just-silver-skills/main/scripts/install-skills.sh | bash
-  curl -fsSL https://raw.githubusercontent.com/Just-Silver/just-silver-skills/main/scripts/uninstall-skills.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/install-skills.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uninstall-skills.sh | bash
   ```
   验收点：干净目录装→卸后该目录消失、安装幂等可重跑（原子替换，失败回滚旧版）、同级他人技能目录不受影响。
 
