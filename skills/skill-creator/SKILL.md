@@ -17,7 +17,7 @@ description: Use when creating, revising, or evaluating an agent skill or turnin
 | 当前任务 | 何时读哪份资料 |
 |---|---|
 | 新建、改名、写描述，或排查误选和漏选 | 读[命名与触发](references/discovery.md)的“从请求提炼描述”划清边界，保存前按“文件与元数据”核对格式 |
-| 编写或精简正文、组织附件、设计脚本 | 读[指令与资料组织](references/authoring.md)的“先判断读者缺什么”选择写法，涉及附件或脚本时再查对应小节 |
+| 编写或精简正文、组织附件，或用户明确要求时设计脚本 | 读[指令与资料组织](references/authoring.md)的“先判断读者缺什么”选择写法，涉及附件或脚本时再查对应小节 |
 | 新建或修订前试做、写完后验证、单独评估 | 读[验证与诊断](references/testing.md)的“固定对照条件”确定基线，按“分开测选择和执行”验收。出现偏差时按末节定位原因 |
 
 ## 从请求到交付
