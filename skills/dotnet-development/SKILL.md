@@ -5,8 +5,6 @@ description: Use for C#/.NET development tasks, including architecture, implemen
 
 # .NET 开发规范
 
-<!-- 职责：个人工程约定、开发红线、参考路由和验收；不写：框架 API 详解或审查记录。 -->
-
 ---
 
 ## 开发红线

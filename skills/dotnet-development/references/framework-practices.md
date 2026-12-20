@@ -1,7 +1,5 @@
 # .NET 框架级实践（framework-practices）
 
-<!-- 职责：.NET 通用资源、运行期、数据与安全规则、目标框架与平台兼容性及多目标源码组织；不写：具体框架应用组装、UI 行为归属或对象映射配置。 -->
-
 > 原则与取舍见 `design-principles.md`；组装点与项目结构见 `app-composition.md`。
 > 内容以 Microsoft 官方文档为准，凭记忆臆造 API 前先查证。
 

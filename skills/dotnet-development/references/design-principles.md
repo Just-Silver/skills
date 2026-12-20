@@ -1,7 +1,5 @@
 # .NET 设计原则（design-principles）
 
-<!-- 职责：对象职责、依赖方向和架构取舍；不写：框架生命周期、数据一致性实现或宿主 API。 -->
-
 > 按 `SKILL.md` 的路由读取。
 > 框架级实践（生命周期、Options、日志、HTTP、异常、async）见 `framework-practices.md`；组装与项目结构见 `app-composition.md`。
 

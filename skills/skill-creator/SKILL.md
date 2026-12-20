@@ -2,7 +2,6 @@
 name: skill-creator
 description: Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md.
 ---
-<!-- 职责：指导编写和验证可复用的 Agent Skill；不写：平台安装与发布流程。 -->
 
 # 编写可复用的技能
 

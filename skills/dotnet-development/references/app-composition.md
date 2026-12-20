@@ -1,7 +1,5 @@
 # 应用组装与项目结构（app-composition）
 
-<!-- 职责：宿主与窗口组装和退出挂点；不写：通用并发与订阅语义或 MVVM 特性用法。 -->
-
 > 适用于应用与宿主的组装。类库可提供注册扩展，由宿主拥有最终容器。
 > 原则见 `design-principles.md`，框架实践见 `framework-practices.md`。
 

@@ -1,7 +1,5 @@
 # 对象映射（object-mapping）
 
-<!-- 职责：实体 / 领域模型 / 持久化模型 ↔ DTO / API 契约之间的对象映射。默认零配置走 Mapster 约定，只有需要自定义规则时才写配置。不写：业务规则与编排（design-principles.md）、DI 生命周期与 Options（framework-practices.md）。 -->
-
 > 映射库固定为 **Mapster**，不引入第二个映射库，也不自研映射框架。
 
 ## 默认：零配置，直接映射
