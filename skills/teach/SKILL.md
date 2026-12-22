@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## 教学工作区
 
-将当前目录视为教学工作区。工作区路径（`./lessons/` 等）均相对于执行 `/teach` 时所在的目录；只有 `*-FORMAT.md` 链接相对于本 Skill 所在目录解析。用户的学习状态由此目录中的多个文件记录：
+将当前工作目录视为教学工作区。工作区路径（`./lessons/`、`./learning-records/`、`./assets/`、`./reference/`、`MISSION.md` 等）均相对于当前工作目录解析；本技能自带的 `*-FORMAT.md` 位于本技能的 `references/` 目录，相关链接相对于本技能所在目录解析，不属于工作区文件。用户的学习状态由此工作目录中的多个文件记录：
 
 - `MISSION.md`：记录用户学习该主题的**原因**，所有教学都应以此为依据。格式见 [MISSION-FORMAT.md](./references/MISSION-FORMAT.md)。
 - `./reference/*.html`：参考资料目录。这些资料是课程知识的精炼总结，例如速查表、参考算法、语法、瑜伽姿势和术语表。它们是学习的基本知识单元。应制作成美观、适合打印且便于快速查阅的文档。
