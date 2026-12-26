@@ -1,7 +1,7 @@
-# CommunityToolkit.Mvvm（mvvm-communitytoolkit）
+# CommunityToolkit.Mvvm
 
 > MVVM 一律使用 **CommunityToolkit.Mvvm**，禁止手写 `INotifyPropertyChanged` 样板。
-> 内容依据 Microsoft 官方文档整理；API 存疑时以官方文档为准，禁止臆造。
+> Toolkit API 以 Microsoft 官方文档为准。
 
 ## 1. 三个基类怎么选
 
@@ -97,7 +97,7 @@ public partial string? Name { get; set; }
 
 意外故障由实际执行入口的异常边界观察并按项目策略记录、提示或终止。沿用统一异常处理前，确认它能接住正常绑定走的 `ICommand.Execute` 路径。由代码直接调用时，等待 `ExecuteAsync` 的调用方负责处理。需要在故障后继续运行且宿主未覆盖该路径时，由命令或调用适配器承担报告故障与恢复状态的职责。异常流选项不能替代异常处理。
 
-> **命令体只做「取输入 → 调一个具名用例 → 按结果翻成提示与状态」。** 保存→上传→关联这类跨多个协作者的顺序编排不属于命令：写在这里的流程会被复制进每个命令，VM 随之膨胀（归属见 `design-principles.md` 的「跨对象的协作编排」）。
+> **命令体只做「取输入 → 调一个具名用例 → 按结果翻成提示与状态」。** 保存→上传→关联这类跨多个协作者的顺序编排不属于命令：写在这里的流程会被复制进每个命令，VM 随之膨胀（归属见 `../design-principles.md` 的「跨对象的协作编排」）。
 
 ## 4. 验证（`ObservableValidator`）
 
@@ -152,7 +152,7 @@ public partial class UserEditViewModel : ObservableValidator
 
 - 特性：`[Required]`、`[EmailAddress]`、`[Range]`、`[MinLength]` 等 DataAnnotations，或自定义 `ValidationAttribute` / `[CustomValidation]`。
 - 校验特性配合 `[NotifyDataErrorInfo]` 处理编辑变化。未编辑字段和相同值赋值可能未经校验，提交仍应全量验证。若表单要求初始就禁用保存，在初始数据加载完后做一次全量验证，并在后续错误状态变化时刷新命令。
-- `CanExecute` 依赖 `HasErrors` 时，使用 `ErrorsChanged` 等实际错误状态事件刷新。普通同对象属性联动使用分部钩子与通知特性，不订阅自己的 `PropertyChanged`。跨对象订阅随使用边界清理，订阅与资源所有权的一般规则见 `framework-practices.md` 第 1 节。
+- `CanExecute` 依赖 `HasErrors` 时，使用 `ErrorsChanged` 等实际错误状态事件刷新。普通同对象属性联动使用分部钩子与通知特性，不订阅自己的 `PropertyChanged`。跨对象订阅随使用边界清理，订阅与资源所有权的一般规则见 `../framework/lifetimes.md`。
 - 需要单独复验、读取或清理错误时，用 `ValidateProperty`、`GetErrors` 或 `ClearErrors`。派生 VM 调用 `ClearErrors()` 可清除全部校验错误。
 
 ## 5. Messenger（`IMessenger`）
@@ -194,7 +194,7 @@ builder.Services.AddSingleton<MainWindow>();
 ```
 
 - VM 通过**构造函数**接收服务、子 VM 与 `IMessenger`；不要在 VM 里 `new` 服务。
-- 运行时的 VM 由 `SKILL.md` 所列组装边界注入并接好 `DataContext`。生产 VM 禁止通过 `Ioc.Default`、全局容器或无参构造回退解析依赖。窗口和文档 Scope 见 `app-composition.md`。
+- 运行时的 VM 由 `../../SKILL.md` 所列组装边界注入并接好 `DataContext`。生产 VM 禁止通过 `Ioc.Default`、全局容器或无参构造回退解析依赖。窗口和文档 Scope 见 `../hosting/desktop.md`。
 - 设计器通过框架的设计时 `DataContext` 等机制使用独立示例对象。设计器需要自行构造视图时，可预览能独立创建的视图部分，由运行时组装边界继续提供生产视图和 VM 的依赖。
 - **视图与 UI 适配器**负责装配 `DataContext`、控件与焦点、动画等纯视图行为和窗口宿主适配。VM 管理界面状态并通过命令调用用例。业务状态与不变量归相应领域对象，跨业务协作者的顺序和失败策略归用例。视图通过绑定或命令参与业务交互。
 - VM 或用例确实需要文件选择、平台对话框、剪贴板等能力时，注入调用方需要的契约，由 UI 适配器按窗口实现。只影响显示和交互的控件操作留在视图，按实际复用需求选择行为或现有框架能力。
@@ -206,6 +206,14 @@ builder.Services.AddSingleton<MainWindow>();
 3. **每文档/每次打开的 VM 注册成 `Singleton`**：状态串味、关闭后再打开报错。
 4. **`CanExecute` 忘了失效**：属性变化后用 `[NotifyCanExecuteChangedFor]` 或 `NotifyCanExecuteChanged()`。
 5. **在命令里串接多个业务步骤并决定失败后的补偿**：将相应业务流程集中到具名用例，命令负责输入、调用和反馈。
+
+## UI / MVVM 自检
+
+- [ ] 视图里的操作是否归于纯视图行为或宿主适配？业务状态、规则及跨业务协作者的流程是否留在相应层？
+- [ ] 同对象属性联动是否使用生成钩子和通知特性？错误状态等框架事件是否在专用事件上刷新？
+- [ ] 交互命令是否使用 `[RelayCommand]`？需要可用性条件时，是否正确配置 `CanExecute` 及其失效通知？
+- [ ] 需校验的输入是否覆盖未编辑字段和错误状态变化，且提交时能拦截无效输入？
+- [ ] 平台控件与宿主操作是否由 UI 适配层负责？业务或 ViewModel 需要平台能力时是否通过合适的边界调用？
 
 ## 8. 参考
 

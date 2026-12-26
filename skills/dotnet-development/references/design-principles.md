@@ -1,7 +1,6 @@
 # .NET 设计原则（design-principles）
 
-> 按 `SKILL.md` 的路由读取。
-> 框架级实践（生命周期、Options、日志、HTTP、异常、async）见 `framework-practices.md`；组装与项目结构见 `app-composition.md`。
+> 按 `../SKILL.md` 的路由读取。
 
 ## 核心原则
 
@@ -175,7 +174,7 @@ public interface IPricingStrategy
 
 尽量减少共享可变状态。优先：局部状态、对象自身状态、明确生命周期、通过依赖传递状态。
 
-需要共享可变状态时，先标明持有者、读写路径和一致性边界。并发选择与回归方式见 `framework-practices.md` 第 6 节。
+需要共享可变状态时，先标明持有者、读写路径和一致性边界。并发选择与回归方式见 `framework/async.md`。
 
 ## 数据访问
 
@@ -189,13 +188,13 @@ public interface IPricingStrategy
 
 用例决定哪些修改必须共同提交及如何处理失败。由能覆盖整个修改集的数据访问边界持有工作单元，并负责开启与提交事务。在 ORM 直连的设计中，用例可同时承担这一边界。多个组件参与修改时，复用同一工作单元，或在明确支持的情况下共享事务。ORM 与项目已有实现已提供所需能力时，不添加同形 `Repository`、`UnitOfWork`、`DatabaseService`，也不为套用固定分层体系移动已有职责。
 
-持久化与工作单元的实现见 `framework-practices.md`，实体与边界契约间的转换见 `object-mapping.md`。
+持久化与工作单元的实现见 `framework/data.md`，实体与边界契约间的转换见 `object-mapping.md`。
 
 ## 可测试性
 
 设计时默认考虑：依赖是否可替换？时间是否可控？外部 IO 是否可隔离？业务规则是否可独立测试？
 
-测试跟随实际边界。确定性测试使用可控时间和明确的外部 I/O 接缝。SQL 翻译、唯一约束和事务等数据库行为通过目标提供程序验证。
+测试跟随实际边界。确定性测试使用可控时间（注入 `TimeProvider`，测试使用 `FakeTimeProvider`，避免散读 `DateTime.Now`）和明确的外部 I/O 接缝。SQL 翻译、唯一约束和事务等数据库行为通过目标提供程序验证。
 
 不要为了测试而给生产代码加大量特殊入口；正确的设计本身应具备可测试性。
 
@@ -215,6 +214,10 @@ public interface IPricingStrategy
 ```
 
 **禁止为了展示架构而制造架构。** 简单实现已能满足需求时，不要为“企业级架构”额外增加 `Factory`、`Manager`、`Handler`、`Wrapper`、`Adapter`、`Repository`、`BaseService`、`BaseManager` 等没有实际价值的中间层。
+
+## 现代 .NET 优先（按需）
+
+`record` / `record struct`、`required`、nullable reference types、集合表达式、primary constructor、`System.Text.Json` 源生成、`TimeProvider`。以清晰度和实际需求为准，不为新而新。
 
 ## 代码风格（补充，非重点）
 
