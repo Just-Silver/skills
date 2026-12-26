@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 |------|------|----------|
 | dotnet-development | Use for C#/.NET development tasks, including architecture, implementation, refactoring, and code review. On... | [skills/dotnet-development/](skills/dotnet-development/) |
 | github-actions | Use when creating or editing GitHub Actions or Gitea Actions workflow YAML (.github/workflows/*.yml, .gitea... | [skills/github-actions/](skills/github-actions/) |
-| mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + NO CLAUDE) license. | [skills/mitnc-license/](skills/mitnc-license/) |
+| mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license. | [skills/mitnc-license/](skills/mitnc-license/) |
 | skill-creator | Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md. | [skills/skill-creator/](skills/skill-creator/) |
 | teach | 在当前工作区内教授用户一项新技能或概念。 | [skills/teach/](skills/teach/) |
 | you-understand | 用自己的话复述用户需求，确认是否正确理解用户意图。 | [skills/you-understand/](skills/you-understand/) |
