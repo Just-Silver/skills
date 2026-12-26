@@ -1,6 +1,7 @@
 ---
 name: document-authoring
 description: Use when creating, continuing, reviewing, or maintaining technical documents such as manuals, guides, references, and proposals, including saving their source materials.
+disable-model-invocation: true
 ---
 
 # 通用技术文档创作
@@ -24,7 +25,7 @@ description: Use when creating, continuing, reviewing, or maintaining technical 
    - 再按本次任务读相关章节、已确认决定、`reviews/` 中已提交答复与待办；
    - 最后只读完成本节需要的原始资料。
 2. 工作区已明确确认且范围未变的事项直接沿用，**不得重复询问**。只有记录缺失、记录冲突，或用户本次要改变它时才问。
-3. 没有项目或首次新建：先听用户描述实际场景，再逐项澄清会改变结果的问题。一次只问关键问题，不要求用户一次答完；用户刚提供的信息也不要再问一遍。
+3. 没有项目或首次新建：先听用户描述实际场景，再逐项澄清会改变结果的问题。一次只问关键问题，不要求用户一次答完；用户刚提供的信息也不要再问一遍。创建 `.doc-workspace/` 或发现项目缺少入口指针时，按 [workspace.md](references/workspace.md) 写入项目根 `AGENTS.md` 入口指针，让后续会话知道本项目是文档创作项目。
 
 | 本次意图 | 先做什么 | 停止或确认点 |
 |---|---|---|
