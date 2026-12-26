@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#102f30">
+<title>文档工作台</title>
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6Q2 4 4 4H10L13 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 16L16 4Q19 1 22 6L9 19L3 21ZM14 6L19 11M12 21H22"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6H21M8 12H21M8 18H21M3 6H3.01M3 12H3.01M3 18H3.01"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12L10 18L21 6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M3 4H21V20H3ZM3 17L10 10L15 15L18 12L21 15M17 8H16.01"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M6 9L12 3L18 9M3 15V21H21V15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L22 20H2ZM12 9V14M12 17.2V17.3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22L11 13L2 9Z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3A9 9 0 1 0 12 21C14 21 14.5 19.5 13.6 18.4C12.8 17.2 13.4 15.5 15 15.5H17.5A3.5 3.5 0 0 0 21 12A9 9 0 0 0 12 3ZM7.5 11V11.01M10 8V8.01M14 7.5V7.51M17 10V10.01"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M3 7L12 3L21 7V17L12 21L3 17ZM3 7L12 11L21 7M12 11V21M7.5 5L16.5 9"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 2V6M12 18V22M2 12H6M18 12H22M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5V19M5 12H19"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12A8 8 0 1 1 17.3 5.7M20 4V9H15"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4H20V16H9L4 20ZM8 9H16M8 12.5H13"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9H20V20H9ZM4 15V4H15"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4V16M6 10L12 16L18 10M4 20H20"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7H17V15"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="icon brand-icon" aria-hidden="true"><use href="#i-book"></use></svg>
+    <span>文档工作台</span>
+  </div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="doc-title fill">
+    <b id="docTitle">文档工作台</b>
+    <small id="docMeta" class="doc-meta"></small>
+  </div>
+  <span class="conn" id="connBadge" data-state="connecting" title="工作台同步状态"><i aria-hidden="true"></i><span>连接中…</span></span>
+  <button id="sideBtn" class="ghost only-narrow" type="button" title="目录与资料" aria-label="打开目录与资料">
+    <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
+    <span class="btn-label">目录</span>
+  </button>
+  <button id="themeBtn" class="ghost" type="button" title="预览与请求主题">
+    <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+    <span class="btn-label">主题</span>
+  </button>
+  <button id="deliveryBtn" class="ghost" type="button" title="交付说明与提示词">
+    <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>
+    <span class="btn-label">交付</span>
+  </button>
+  <button id="previewBtn" class="ghost" type="button" title="隐藏审阅面板，专注阅读预览" aria-pressed="false">
+    <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+    <span class="btn-label">阅读预览</span>
+  </button>
+  <button id="reviewBtn" class="primary" type="button" title="打开审阅面板">
+    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span>审阅</span>
+    <span class="review-count" id="reviewTotal">0</span>
+  </button>
+</header>
+
+<div id="alertBar" class="alertbar" role="alert" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+  <span id="alertText" class="fill"></span>
+  <button id="alertRetry" class="mini" type="button">
+    <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+    <span>重试同步</span>
+  </button>
+</div>
+
+<main>
+  <aside id="left" aria-label="目录与资料">
+    <div class="tabs" role="tablist" aria-label="资料与目录">
+      <button id="tabChapters" class="tab on" type="button" role="tab" aria-selected="true" aria-controls="paneChapters">
+        <svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>
+        <span>目录</span>
+      </button>
+      <button id="tabFiles" class="tab" type="button" role="tab" aria-selected="false" aria-controls="paneFiles">
+        <svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg>
+        <span>资料</span>
+        <span class="count" id="fileCount">0</span>
+      </button>
+    </div>
+
+    <div id="paneChapters" class="scroll fill" role="tabpanel" aria-labelledby="tabChapters">
+      <div class="project">
+        <div class="row between">
+          <b>创作进度</b>
+          <small id="progressLabel">尚无章节</small>
+        </div>
+        <div class="progress" role="presentation"><i id="progressBar"></i></div>
+        <small id="progressText" class="progress-text"></small>
+      </div>
+      <div class="group">文档目录</div>
+      <nav id="chapterNav" class="nav" aria-label="章节目录"></nav>
+      <div class="group">待办</div>
+      <div id="todoList" class="todo-list"></div>
+    </div>
+
+    <div id="paneFiles" class="scroll fill pad" role="tabpanel" aria-labelledby="tabFiles" hidden>
+      <div class="upload-box">
+        <div class="scope-switch" role="group" aria-label="上传归属">
+          <button id="scopeDoc" class="on" type="button" data-scope="0" aria-pressed="true">本手册</button>
+          <button id="scopeShared" type="button" data-scope="1" aria-pressed="false">项目共享</button>
+        </div>
+        <small id="scopeHint" class="scope-hint">上传到本手册资料（文档私有）</small>
+        <button class="drop" id="dropBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+          <span>选择或拖放资料</span>
+          <small>也可以 Ctrl + V 粘贴截图</small>
+        </button>
+        <small id="uploadStatus" class="upload-status" role="status"></small>
+      </div>
+      <div class="row between files-head">
+        <b>文档资料</b>
+        <small id="filesSummary"></small>
+      </div>
+      <div id="fileList" class="filelist"></div>
+    </div>
+
+    <details id="activityFold" class="side-fold" hidden>
+      <summary>
+        <span class="fold-title">最近更新与交付</span>
+        <span class="count" id="activityCount">0</span>
+      </summary>
+      <div id="activityBody" class="side-fold-body"></div>
+    </details>
+
+    <div class="left-bottom">
+      <button id="briefBtn" class="outline" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+        <span>创作简报</span>
+      </button>
+      <button id="deliveryBtn2" class="outline" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-package"></use></svg>
+        <span>交付说明</span>
+      </button>
+    </div>
+  </aside>
+
+  <section id="center" aria-label="文档预览">
+    <div class="tools">
+      <div class="loc fill">
+        <i class="loc-dot" aria-hidden="true"></i>
+        <span id="location">正在载入文档…</span>
+      </div>
+      <span id="markHint" class="hint" hidden>在预览上拖出矩形，Esc 取消</span>
+      <button id="markBtn" class="outline editing" type="button" aria-pressed="false" title="在预览上框选区域并写批注">
+        <svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>
+        <span class="btn-label">框选批注</span>
+      </button>
+      <button id="insertBtn" class="outline editing" type="button" title="上传或选择图片，记录插图需求">
+        <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>
+        <span class="btn-label">插图</span>
+      </button>
+    </div>
+    <div class="stage">
+      <iframe id="previewFrame" title="文档预览（隔离沙箱）" sandbox="allow-scripts"></iframe>
+      <div id="bootError" class="boot-error" hidden>
+        <div class="boot-card">
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <b>无法读取工作区状态</b>
+          <p id="bootErrorText">请确认本地工作台服务仍在运行。</p>
+          <button id="bootRetry" class="primary" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+            <span>重新连接</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside id="right" aria-label="审阅面板">
+    <div class="tabs three" role="tablist" aria-label="审阅事项">
+      <button id="rtabQuestions" class="tab on" type="button" role="tab" aria-selected="true" aria-controls="paneQuestions">
+        <span>待确认</span><span class="count" id="qCount">0</span>
+      </button>
+      <button id="rtabNotes" class="tab" type="button" role="tab" aria-selected="false" aria-controls="paneNotes">
+        <span>批注</span><span class="count" id="nCount">0</span>
+      </button>
+      <button id="rtabSent" class="tab" type="button" role="tab" aria-selected="false" aria-controls="paneSent">
+        <span>已提交</span><span class="count" id="sCount">0</span>
+      </button>
+    </div>
+
+    <div class="scroll fill pad" id="rightScroll">
+      <div id="issuesBox" class="issues" hidden></div>
+
+      <div id="paneQuestions" role="tabpanel" aria-labelledby="rtabQuestions">
+        <p class="note">对照预览选择答案、填写补充条件，勾选后只提交选中项。未提交的内容自动保存为草稿。</p>
+        <div id="questionList"></div>
+        <div id="questionEmpty" class="empty" hidden></div>
+      </div>
+
+      <div id="paneNotes" role="tabpanel" aria-labelledby="rtabNotes" hidden></div>
+      <div id="paneSent" role="tabpanel" aria-labelledby="rtabSent" hidden></div>
+    </div>
+
+    <footer id="rightFooter">
+      <small id="selectionStats">勾选要提交的事项</small>
+      <button id="submitBtn" class="primary" type="button" disabled>提交已选项</button>
+    </footer>
+  </aside>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialog-head">
+    <h2 id="dialogTitle"></h2>
+    <button id="dialogClose" class="icon-btn" type="button" aria-label="关闭对话框" title="关闭">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+  <div id="dialogBody" class="dialog-body"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="filePicker" multiple hidden>
+
+<script src="/ui/image.js" defer></script>
+<script src="/ui/app.js" defer></script>
+</body>
+</html>

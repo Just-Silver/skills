@@ -1,0 +1,38 @@
+/* 主题 A · 青绿简明（jade）：默认主题，清晰克制的青绿色强调。 */
+:root[data-theme="jade"] {
+  color-scheme: light;
+  --bg: #f2f7f6;
+  --surface: #ffffff;
+  --surface-2: #edf5f3;
+  --text: #16211f;
+  --muted: #4d615c;
+  --border: #d2e2de;
+  --accent: #0f766e;
+  --accent-strong: #0b5c56;
+  --accent-soft: #d5efea;
+  --accent-contrast: #ffffff;
+  --sidebar-bg: #e8f3f0;
+  --content-bg: transparent;
+  --code-bg: #eef5f3;
+  --mark: #ffe08a;
+  --danger: #b42318;
+  --radius: 10px;
+  --shadow: 0 12px 32px rgba(15, 40, 36, .1);
+  --font-body: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-heading: "Segoe UI Semibold", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+}
+:root[data-theme="jade"] body {
+  background-image: linear-gradient(180deg, #e9f4f1 0, transparent 260px);
+  background-repeat: no-repeat;
+}
+:root[data-theme="jade"] .chapter-head {
+  border-left: 4px solid var(--accent);
+  padding-left: 16px;
+}
+:root[data-theme="jade"] .chapter h2 {
+  border-bottom-color: #c7ddd8;
+}
+:root[data-theme="jade"] .toc-sec a.active,
+:root[data-theme="jade"] .toc-sec a[aria-current="location"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}

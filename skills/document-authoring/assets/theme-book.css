@@ -1,0 +1,148 @@
+/* 主题 C · 暖色书刊（book）：暖纸色、衬线与书刊式版面。 */
+:root[data-theme="book"] {
+  color-scheme: light;
+  --bg: #f3ecdf;
+  --surface: #fffaf0;
+  --surface-2: #f4e9d6;
+  --text: #2b2118;
+  --muted: #6b5a49;
+  --border: #ddccb2;
+  --accent: #8a5630;
+  --accent-strong: #6d4020;
+  --accent-soft: #f0dfc6;
+  --accent-contrast: #fffaf0;
+  --sidebar-bg: #ecdfc9;
+  --content-bg: #fffaf0;
+  --code-bg: #f4ebda;
+  --mark: #ffe28a;
+  --danger: #a13a25;
+  --radius: 6px;
+  --shadow: 0 16px 40px rgba(70, 45, 20, .14);
+  --font-body: Georgia, "Noto Serif SC", "Songti SC", "SimSun", "Times New Roman", serif;
+  --font-heading: Georgia, "Noto Serif SC", "Songti SC", "SimSun", "Times New Roman", serif;
+  --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+:root[data-theme="book"] body {
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 20% 0, #fbf5e9 0, transparent 55%);
+  font-size: 17px;
+  line-height: 1.9;
+}
+:root[data-theme="book"] .sidebar {
+  background: var(--sidebar-bg);
+  border-right: 1px solid #cdb898;
+}
+:root[data-theme="book"] .brand {
+  border-bottom: 1px double #c7b08d;
+}
+:root[data-theme="book"] .brand-title {
+  font-size: 1.2rem;
+  letter-spacing: .04em;
+}
+:root[data-theme="book"] .content {
+  background: var(--content-bg);
+  border: 1px solid #e2d2b8;
+  box-shadow: var(--shadow);
+  margin-top: 32px;
+  margin-bottom: 40px;
+  padding: 46px 56px 72px;
+  border-radius: 3px;
+}
+:root[data-theme="book"] .chapter-head {
+  text-align: left;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+}
+:root[data-theme="book"] .chapter-num {
+  font-style: italic;
+  letter-spacing: .12em;
+  font-size: .86rem;
+}
+:root[data-theme="book"] .chapter h1 {
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+:root[data-theme="book"] .chapter h2 {
+  border-bottom: 1px solid #d8c5a6;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+:root[data-theme="book"] .chapter h3 {
+  font-style: italic;
+}
+:root[data-theme="book"] .sec-num,
+:root[data-theme="book"] .fig-num,
+:root[data-theme="book"] .tbl-num,
+:root[data-theme="book"] .formula-num {
+  font-family: var(--font-body);
+  font-style: italic;
+}
+:root[data-theme="book"] .chapter p { text-align: justify; }
+:root[data-theme="book"] .chapter blockquote {
+  border-left: 3px solid #b48a5e;
+  background: #f8efdf;
+  font-style: italic;
+}
+:root[data-theme="book"] .chapter figure.figure-block {
+  background: #fbf3e4;
+  border-color: #dcc9aa;
+  box-shadow: 0 4px 14px rgba(70, 45, 20, .07);
+}
+:root[data-theme="book"] .chapter figure.figure-block figcaption {
+  font-style: italic;
+}
+:root[data-theme="book"] .chapter table.data-table {
+  background: #fffdf8;
+  border-color: #d8c5a6;
+}
+:root[data-theme="book"] .chapter table.data-table caption {
+  font-style: italic;
+  background: #f7eedf;
+  border-bottom: 1px solid #d8c5a6;
+}
+:root[data-theme="book"] .chapter table.data-table th {
+  font-family: var(--font-heading);
+  background: #f7eedf;
+  border-bottom: 1px solid #c9b28d;
+}
+:root[data-theme="book"] .chapter table.data-table td { border-bottom-color: #e9dcc7; }
+:root[data-theme="book"] .chapter .formula-block {
+  background: #f8f0e2;
+  border-color: #dcc9aa;
+  border-left-color: #a9774b;
+}
+:root[data-theme="book"] .chapter pre,
+:root[data-theme="book"] .chapter :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: .84em;
+}
+:root[data-theme="book"] .chapter pre { font-size: .82rem; }
+:root[data-theme="book"] .toc-chapter-title,
+:root[data-theme="book"] .toc-sec a {
+  font-family: var(--font-body);
+}
+:root[data-theme="book"] .toc-chapter-title { font-size: .95rem; }
+:root[data-theme="book"] .toc-sec a { font-size: .88rem; }
+:root[data-theme="book"] .toc-num { font-style: italic; opacity: .8; }
+:root[data-theme="book"] .excerpt-badge {
+  background: #8a5630;
+  color: #fffaf0;
+  border-radius: 2px;
+  font-style: italic;
+}
+:root[data-theme="book"] [data-calculator],
+:root[data-theme="book"] .calculator,
+:root[data-theme="book"] .doc-attachments {
+  background: #fffdf8;
+  border-color: #d8c5a6;
+}
+:root[data-theme="book"] .search-snippet { font-family: var(--font-body); }
+@media (max-width: 900px) {
+  :root[data-theme="book"] body { font-size: 16px; }
+  :root[data-theme="book"] .content { margin: 10px; padding: 22px 18px 56px; border-radius: 2px; }
+}
+@media print {
+  :root[data-theme="book"] body { background: #fff; font-size: 11.5pt; }
+  :root[data-theme="book"] .content { border: 0; box-shadow: none; margin: 0; padding: 0; }
+}

@@ -1,0 +1,128 @@
+/* 主题 B · 工程蓝图（blue）：深蓝强调、网格底纹与硬朗的技术文档气质。 */
+:root[data-theme="blue"] {
+  color-scheme: light;
+  --bg: #edf2fa;
+  --surface: #ffffff;
+  --surface-2: #e7eefb;
+  --text: #101c33;
+  --muted: #46587a;
+  --border: #bdcce6;
+  --accent: #1d4ed8;
+  --accent-strong: #173da8;
+  --accent-soft: #dbe6ff;
+  --accent-contrast: #ffffff;
+  --sidebar-bg: #e1eaf8;
+  --content-bg: #ffffff;
+  --code-bg: #eff3fb;
+  --mark: #ffe28a;
+  --danger: #b42318;
+  --radius: 3px;
+  --shadow: 6px 6px 0 rgba(23, 61, 168, .12);
+  --font-body: "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-heading: "Bahnschrift", "Segoe UI Semibold", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+:root[data-theme="blue"] body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(29, 78, 216, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, .055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+:root[data-theme="blue"] .sidebar {
+  border-right: 2px solid #9fb4dc;
+  background-image: linear-gradient(180deg, #dde8f8, var(--sidebar-bg));
+}
+:root[data-theme="blue"] .brand {
+  border-bottom: 2px solid #9fb4dc;
+}
+:root[data-theme="blue"] .brand-title {
+  letter-spacing: .02em;
+  text-transform: none;
+}
+:root[data-theme="blue"] .content {
+  background: var(--content-bg);
+  border: 1px solid #b3c4e4;
+  border-top: 5px solid var(--accent);
+  box-shadow: var(--shadow);
+  margin-top: 28px;
+  margin-bottom: 28px;
+  padding: 40px 46px 64px;
+}
+:root[data-theme="blue"] .chapter-head {
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 12px;
+}
+:root[data-theme="blue"] .chapter-kicker {
+  display: inline-block;
+  padding: 1px 8px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 2px;
+}
+:root[data-theme="blue"] .chapter-num {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  letter-spacing: .06em;
+}
+:root[data-theme="blue"] .chapter h2 {
+  border-bottom: 1px solid #9fb4dc;
+  padding-left: 10px;
+  border-left: 4px solid var(--accent);
+  padding-bottom: 2px;
+}
+:root[data-theme="blue"] .chapter h3 {
+  color: var(--accent-strong);
+}
+:root[data-theme="blue"] .sec-num,
+:root[data-theme="blue"] .fig-num,
+:root[data-theme="blue"] .tbl-num,
+:root[data-theme="blue"] .formula-num {
+  font-family: var(--font-mono);
+  font-size: .9em;
+}
+:root[data-theme="blue"] .chapter figure.figure-block,
+:root[data-theme="blue"] .chapter table.data-table,
+:root[data-theme="blue"] .chapter .formula-block,
+:root[data-theme="blue"] .chapter pre,
+:root[data-theme="blue"] [data-calculator],
+:root[data-theme="blue"] .calculator,
+:root[data-theme="blue"] .doc-attachments {
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 rgba(23, 61, 168, .09);
+}
+:root[data-theme="blue"] .chapter table.data-table th {
+  font-family: var(--font-mono);
+  font-size: .84em;
+  letter-spacing: .02em;
+  text-transform: none;
+  background: #dfe8f8;
+  border-bottom: 2px solid #9fb4dc;
+}
+:root[data-theme="blue"] .chapter .formula-block {
+  border-left-width: 4px;
+  background-image: linear-gradient(rgba(29, 78, 216, .04) 1px, transparent 1px);
+  background-size: 100% 26px;
+}
+:root[data-theme="blue"] .toc-chapter-title {
+  font-family: var(--font-heading);
+  letter-spacing: .01em;
+}
+:root[data-theme="blue"] .toc-chapter-num,
+:root[data-theme="blue"] .toc-num {
+  font-family: var(--font-mono);
+}
+:root[data-theme="blue"] .excerpt-badge {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+}
+:root[data-theme="blue"] .back-bar {
+  border-radius: 3px;
+}
+@media (max-width: 900px) {
+  :root[data-theme="blue"] .content { margin: 12px; padding: 22px 16px 56px; border-top-width: 4px; }
+}
+@media print {
+  :root[data-theme="blue"] body { background: #fff; }
+  :root[data-theme="blue"] .content { border: 0; box-shadow: none; margin: 0; padding: 0; }
+}

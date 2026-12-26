@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>doc-tool</AssemblyName>
+    <RootNamespace>DocTool</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <Target Name="AlignNativeCompiler" BeforeTargets="ProcessFrameworkReferences">
+    <ItemGroup>
+      <KnownILCompilerPack Update="@(KnownILCompilerPack)" ILCompilerPackVersion="$(RuntimeFrameworkVersion)" />
+      <KnownILLinkPack Update="@(KnownILLinkPack)" ILLinkPackVersion="$(RuntimeFrameworkVersion)" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="Web/**" LogicalName="web/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../skills/document-authoring/assets/**" LogicalName="reader/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -18,6 +18,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 
 | 技能 | 介绍 | 跳转位置 |
 |------|------|----------|
+| document-authoring | Use when creating, continuing, reviewing, or maintaining technical documents such as manuals, guides, refer... | [skills/document-authoring/](skills/document-authoring/) |
 | dotnet-development | Use for C#/.NET development tasks, including architecture, implementation, refactoring, and code review. On... | [skills/dotnet-development/](skills/dotnet-development/) |
 | github-actions | Use when creating or editing GitHub Actions or Gitea Actions workflow YAML (.github/workflows/*.yml, .gitea... | [skills/github-actions/](skills/github-actions/) |
 | mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license. | [skills/mitnc-license/](skills/mitnc-license/) |
