@@ -14,6 +14,8 @@
 
 ### 新增 / 修改 / 删除一个技能
 
+新增技能时，若技能总数首次达到 15 个，或某个尚未分组的职责域首次达到 3 个技能（已有 3 个的领域增至 4 个时也适用），在交付时提醒用户评估目录分类，列出适合归组的技能。未经用户确认，不调整目录。
+
 1. 改 `SKILL.md`（含 frontmatter `name` + `description`；`description` 会被截断至 110 字符并转义 `|` 作为 README 表格"介绍"列）
 2. 跑 `pwsh ./scripts/update-readme.ps1`（幂等：连续两次字节不变；CI 也会自动跑，但本地先验证）
 3. `git diff --exit-code README.md` 确认无多余改动——生成器写 LF、checkout 出 CRLF，本地跑完 `git status` 可能残留"格式脏"，`git checkout -- README.md` 即可
