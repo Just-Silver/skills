@@ -21,6 +21,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 | document-authoring | Use when creating, continuing, reviewing, or maintaining technical documents such as manuals, guides, refer... | [skills/document-authoring/](skills/document-authoring/) |
 | dotnet-development | Use for C#/.NET development tasks, including architecture, implementation, refactoring, and code review. On... | [skills/dotnet-development/](skills/dotnet-development/) |
 | github-actions | Use when creating or editing GitHub Actions or Gitea Actions workflow YAML (.github/workflows/*.yml, .gitea... | [skills/github-actions/](skills/github-actions/) |
+| grilling | 当用户希望通过持续追问检验计划、决策或想法是否经得起推敲，或使用「grill me」等含有「grill」的表达要求追问时使用。 | [skills/grilling/](skills/grilling/) |
 | mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license. | [skills/mitnc-license/](skills/mitnc-license/) |
 | skill-creator | Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md. | [skills/skill-creator/](skills/skill-creator/) |
 | teach | 在当前工作区内教授用户一项新技能或概念。 | [skills/teach/](skills/teach/) |
