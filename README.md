@@ -25,6 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 | grilling | 当用户希望通过持续追问检验计划、决策或想法是否经得起推敲，或使用「grill me」等含有「grill」的表达要求追问时使用。 | [skills/grilling/](skills/grilling/) |
 | mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license. | [skills/mitnc-license/](skills/mitnc-license/) |
 | no-prose | Use when auditing or pruning agent instructions to replace enforceable rules and measure which guidance helps. | [skills/no-prose/](skills/no-prose/) |
+| performance-analysis | Use when diagnosing or improving software performance, investigating slowdowns, or checking benchmark claims. | [skills/performance-analysis/](skills/performance-analysis/) |
 | skill-creator | Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md. | [skills/skill-creator/](skills/skill-creator/) |
 | systematic-debugging | Use when investigating or fixing unexplained software failures, regressions, or unexpected behavior, includ... | [skills/systematic-debugging/](skills/systematic-debugging/) |
 | teach | 在当前工作区内教授用户一项新技能或概念。 | [skills/teach/](skills/teach/) |
