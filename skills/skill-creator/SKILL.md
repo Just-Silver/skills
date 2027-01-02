@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md.
+description: 当需要创建、修订或评估 Agent 技能，或将重复性任务整理为 SKILL.md 时使用。
 ---
 
 # 编写可复用的技能
