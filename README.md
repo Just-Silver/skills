@@ -24,6 +24,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 | grilling | 当用户希望通过持续追问检验计划、决策或想法是否经得起推敲，或使用「grill me」等含有「grill」的表达要求追问时使用。 | [skills/grilling/](skills/grilling/) |
 | mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license. | [skills/mitnc-license/](skills/mitnc-license/) |
 | skill-creator | Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md. | [skills/skill-creator/](skills/skill-creator/) |
+| systematic-debugging | Use when investigating or fixing unexplained software failures, regressions, or unexpected behavior, includ... | [skills/systematic-debugging/](skills/systematic-debugging/) |
 | teach | 在当前工作区内教授用户一项新技能或概念。 | [skills/teach/](skills/teach/) |
 | writing-specs | Use when drafting, revising, checking, or resuming work from a software specification, or preserving agreed... | [skills/writing-specs/](skills/writing-specs/) |
 | you-understand | 用自己的话复述用户需求，确认是否正确理解用户意图。 | [skills/you-understand/](skills/you-understand/) |
