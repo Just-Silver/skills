@@ -1,6 +1,6 @@
 ---
 name: technical-research
-description: Use when asked to verify technical claims, research how software works, or compare technology choices.
+description: 当用户要求核实技术说法、研究软件的工作原理或比较技术选型时使用。
 ---
 
 # 技术调研
