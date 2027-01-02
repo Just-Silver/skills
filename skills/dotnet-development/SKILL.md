@@ -1,6 +1,6 @@
 ---
 name: dotnet-development
-description: Use for C#/.NET development tasks, including architecture, implementation, refactoring, and code review. Only apply to .NET-related work.
+description: 仅在处理 C#/.NET 开发任务时使用，包括架构设计、功能实现、重构和代码审查。
 ---
 
 # .NET 开发规范

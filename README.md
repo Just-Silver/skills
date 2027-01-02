@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 |------|------|----------|
 | correct | 当 Agent 重复犯同一类开发错误，或用户询问如何防止 Agent 再犯时使用。 | [skills/correct/](skills/correct/) |
 | document-authoring | 当需要编写、续写、审阅或维护手册、指南、参考文档、提案等技术文档，或保存相关原始资料时使用。 | [skills/document-authoring/](skills/document-authoring/) |
-| dotnet-development | Use for C#/.NET development tasks, including architecture, implementation, refactoring, and code review. On... | [skills/dotnet-development/](skills/dotnet-development/) |
+| dotnet-development | 仅在处理 C#/.NET 开发任务时使用，包括架构设计、功能实现、重构和代码审查。 | [skills/dotnet-development/](skills/dotnet-development/) |
 | github-actions | Use when creating or editing GitHub Actions or Gitea Actions workflow YAML (.github/workflows/*.yml, .gitea... | [skills/github-actions/](skills/github-actions/) |
 | grilling | 当用户希望通过持续追问检验计划、决策或想法是否经得起推敲，或使用「grill me」等含有「grill」的表达要求追问时使用。 | [skills/grilling/](skills/grilling/) |
 | mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license. | [skills/mitnc-license/](skills/mitnc-license/) |
