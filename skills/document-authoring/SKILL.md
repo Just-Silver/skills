@@ -1,6 +1,6 @@
 ---
 name: document-authoring
-description: Use when creating, continuing, reviewing, or maintaining technical documents such as manuals, guides, references, and proposals, including saving their source materials.
+description: 当需要编写、续写、审阅或维护手册、指南、参考文档、提案等技术文档，或保存相关原始资料时使用。
 disable-model-invocation: true
 ---
 
