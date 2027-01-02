@@ -30,7 +30,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 | systematic-debugging | 当需要排查或修复原因不明的软件故障、回归问题或异常行为时使用，包括测试通过但问题依然存在的情况。 | [skills/systematic-debugging/](skills/systematic-debugging/) |
 | teach | 在当前工作区内教授用户一项新技能或概念。 | [skills/teach/](skills/teach/) |
 | technical-research | 当用户要求核实技术说法、研究软件的工作原理或比较技术选型时使用。 | [skills/technical-research/](skills/technical-research/) |
-| writing-specs | Use when drafting, revising, checking, or resuming work from a software specification, or preserving agreed... | [skills/writing-specs/](skills/writing-specs/) |
+| writing-specs | 当需要起草、修订或核查软件规格，依据已有规格继续工作，或为后续开发记录已达成共识的需求和设计决策时使用。 | [skills/writing-specs/](skills/writing-specs/) |
 | you-understand | 用自己的话复述用户需求，确认是否正确理解用户意图。 | [skills/you-understand/](skills/you-understand/) |
 
 <!-- /AUTO-GENERATED -->

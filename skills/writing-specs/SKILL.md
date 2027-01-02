@@ -1,6 +1,6 @@
 ---
 name: writing-specs
-description: Use when drafting, revising, checking, or resuming work from a software specification, or preserving agreed requirements and design decisions for future development.
+description: 当需要起草、修订或核查软件规格，依据已有规格继续工作，或为后续开发记录已达成共识的需求和设计决策时使用。
 ---
 
 # 编写与维护开发规格
