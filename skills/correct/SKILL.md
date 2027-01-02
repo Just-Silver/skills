@@ -1,6 +1,6 @@
 ---
 name: correct
-description: Use when agents repeat a development mistake or the user asks how to prevent an agent from making it again.
+description: 当 Agent 重复犯同一类开发错误，或用户询问如何防止 Agent 再犯时使用。
 ---
 
 # 防止 Agent 重复犯错

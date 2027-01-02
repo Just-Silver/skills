@@ -18,7 +18,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 
 | 技能 | 介绍 | 跳转位置 |
 |------|------|----------|
-| correct | Use when agents repeat a development mistake or the user asks how to prevent an agent from making it again. | [skills/correct/](skills/correct/) |
+| correct | 当 Agent 重复犯同一类开发错误，或用户询问如何防止 Agent 再犯时使用。 | [skills/correct/](skills/correct/) |
 | document-authoring | Use when creating, continuing, reviewing, or maintaining technical documents such as manuals, guides, refer... | [skills/document-authoring/](skills/document-authoring/) |
 | dotnet-development | Use for C#/.NET development tasks, including architecture, implementation, refactoring, and code review. On... | [skills/dotnet-development/](skills/dotnet-development/) |
 | github-actions | Use when creating or editing GitHub Actions or Gitea Actions workflow YAML (.github/workflows/*.yml, .gitea... | [skills/github-actions/](skills/github-actions/) |
