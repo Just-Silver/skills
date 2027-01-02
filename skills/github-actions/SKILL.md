@@ -1,6 +1,6 @@
 ---
 name: github-actions
-description: Use when creating or editing GitHub Actions or Gitea Actions workflow YAML (.github/workflows/*.yml, .gitea/workflows/*.yml), publishing releases (including pre-releases), choosing trigger events (push, pull_request, schedule, workflow_dispatch), writing expressions, contexts, permissions, or troubleshooting workflow syntax and CI failures on either platform.
+description: 当需要编写或修改 GitHub Actions 或 Gitea Actions 工作流 YAML（.github/workflows/*.yml、.gitea/workflows/*.yml）、发布正式版或预发布版、选择触发事件（push、pull_request、schedule、workflow_dispatch）、编写表达式、使用上下文、设置权限，或排查工作流语法错误和 CI 故障时使用。
 ---
 
 # GitHub / Gitea Actions 工作流
