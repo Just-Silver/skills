@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Use when investigating or fixing unexplained software failures, regressions, or unexpected behavior, including bugs that persist despite passing tests.
+description: 当需要排查或修复原因不明的软件故障、回归问题或异常行为时使用，包括测试通过但问题依然存在的情况。
 ---
 
 # 系统化故障诊断

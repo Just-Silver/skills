@@ -27,7 +27,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 | no-prose | 当需要审计或精简 Agent 指令，用工程机制替代可强制执行的文字规则，或验证哪些指导确实有效时使用。 | [skills/no-prose/](skills/no-prose/) |
 | performance-analysis | 当需要分析或优化软件性能、排查运行变慢的原因，或核实基准测试结论是否可信时使用。 | [skills/performance-analysis/](skills/performance-analysis/) |
 | skill-creator | 当需要创建、修订或评估 Agent 技能，或将重复性任务整理为 SKILL.md 时使用。 | [skills/skill-creator/](skills/skill-creator/) |
-| systematic-debugging | Use when investigating or fixing unexplained software failures, regressions, or unexpected behavior, includ... | [skills/systematic-debugging/](skills/systematic-debugging/) |
+| systematic-debugging | 当需要排查或修复原因不明的软件故障、回归问题或异常行为时使用，包括测试通过但问题依然存在的情况。 | [skills/systematic-debugging/](skills/systematic-debugging/) |
 | teach | 在当前工作区内教授用户一项新技能或概念。 | [skills/teach/](skills/teach/) |
 | technical-research | Use when asked to verify technical claims, research how software works, or compare technology choices. | [skills/technical-research/](skills/technical-research/) |
 | writing-specs | Use when drafting, revising, checking, or resuming work from a software specification, or preserving agreed... | [skills/writing-specs/](skills/writing-specs/) |
