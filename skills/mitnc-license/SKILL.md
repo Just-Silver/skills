@@ -1,6 +1,6 @@
 ---
 name: mitnc-license
-description: Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license.
+description: 当用户要求将当前仓库的许可证从 MIT 转换为 MITNC（MIT + No Capture）时使用。
 disable-model-invocation: true
 ---
 

@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 | dotnet-development | 仅在处理 C#/.NET 开发任务时使用，包括架构设计、功能实现、重构和代码审查。 | [skills/dotnet-development/](skills/dotnet-development/) |
 | github-actions | 当需要编写或修改 GitHub Actions 或 Gitea Actions 工作流 YAML（.github/workflows/*.yml、.gitea/workflows/*.yml）、发布正式版或预发布版... | [skills/github-actions/](skills/github-actions/) |
 | grilling | 当用户希望通过持续追问检验计划、决策或想法是否经得起推敲，或使用「grill me」等含有「grill」的表达要求追问时使用。 | [skills/grilling/](skills/grilling/) |
-| mitnc-license | Use when the user asks to convert the current repository from MIT to the MITNC (MIT + No Capture) license. | [skills/mitnc-license/](skills/mitnc-license/) |
+| mitnc-license | 当用户要求将当前仓库的许可证从 MIT 转换为 MITNC（MIT + No Capture）时使用。 | [skills/mitnc-license/](skills/mitnc-license/) |
 | no-prose | Use when auditing or pruning agent instructions to replace enforceable rules and measure which guidance helps. | [skills/no-prose/](skills/no-prose/) |
 | performance-analysis | Use when diagnosing or improving software performance, investigating slowdowns, or checking benchmark claims. | [skills/performance-analysis/](skills/performance-analysis/) |
 | skill-creator | Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md. | [skills/skill-creator/](skills/skill-creator/) |
