@@ -28,6 +28,7 @@ curl -fsSL https://raw.githubusercontent.com/Just-Silver/skills/main/scripts/uni
 | skill-creator | Use when creating, revising, or evaluating an agent skill or turning a recurring task into a SKILL.md. | [skills/skill-creator/](skills/skill-creator/) |
 | systematic-debugging | Use when investigating or fixing unexplained software failures, regressions, or unexpected behavior, includ... | [skills/systematic-debugging/](skills/systematic-debugging/) |
 | teach | 在当前工作区内教授用户一项新技能或概念。 | [skills/teach/](skills/teach/) |
+| technical-research | Use when asked to verify technical claims, research how software works, or compare technology choices. | [skills/technical-research/](skills/technical-research/) |
 | writing-specs | Use when drafting, revising, checking, or resuming work from a software specification, or preserving agreed... | [skills/writing-specs/](skills/writing-specs/) |
 | you-understand | 用自己的话复述用户需求，确认是否正确理解用户意图。 | [skills/you-understand/](skills/you-understand/) |
 
