@@ -1,6 +1,6 @@
 ---
 name: no-prose
-description: Use when auditing or pruning agent instructions to replace enforceable rules and measure which guidance helps.
+description: 当需要审计或精简 Agent 指令，用工程机制替代可强制执行的文字规则，或验证哪些指导确实有效时使用。
 ---
 
 # 让指令发挥作用
