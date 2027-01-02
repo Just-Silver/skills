@@ -1,6 +1,6 @@
 ---
 name: performance-analysis
-description: Use when diagnosing or improving software performance, investigating slowdowns, or checking benchmark claims.
+description: 当需要分析或优化软件性能、排查运行变慢的原因，或核实基准测试结论是否可信时使用。
 ---
 
 # 性能分析与优化
